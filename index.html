@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Privacy Masker by SWC</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <header class="topbar">
+    <h1>Privacy Masker by SWC</h1>
+    <div class="actions">
+      <label class="btn">
+        <input type="file" id="fileInput" accept="image/*" hidden/>
+        <span>Open Image</span>
+      </label>
+      <button id="exportBtn" class="btn">Export PNG</button>
+      <button id="clearBtn" class="btn subtle">Clear</button>
+      <button id="undoBtn" class="btn subtle">Undo</button>
+    </div>
+  </header>
+
+  <main class="app">
+    <aside class="panel">
+      <div class="card">
+        <h2>Tools</h2>
+        <div class="tool-row">
+          <label class="radio">
+            <input type="radio" name="mode" value="draw" checked/>
+            <span>Draw</span>
+          </label>
+          <label class="radio">
+            <input type="radio" name="mode" value="move"/>
+            <span>Move</span>
+          </label>
+        </div>
+
+        <div class="tool-row">
+          <label for="effectSelect">Effect</label>
+          <select id="effectSelect">
+            <option value="blur">Blur</option>
+            <option value="pixelate">Pixelate</option>
+            <option value="solid">Solid block</option>
+          </select>
+        </div>
+
+        <div class="tool-row">
+          <label for="intensity">Intensity</label>
+          <input type="range" id="intensity" min="2" max="40" value="12"/>
+          <div class="hint" id="intensityHint">Blur 12px</div>
+        </div>
+
+        <div class="tool-row">
+          <label for="zoom">Zoom</label>
+          <input type="range" id="zoom" min="25" max="300" value="100"/>
+          <div class="hint" id="zoomHint">100 percent</div>
+        </div>
+
+        <div class="note">
+          <p>Tips</p>
+          <ul>
+            <li>Drag to draw a rectangle</li>
+            <li>Hold Space while dragging to move when in draw mode</li>
+            <li>Use Undo to step back</li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+
+    <section class="stage">
+      <div id="canvasWrap" class="canvas-wrap">
+        <canvas id="canvas" width="1280" height="720"></canvas>
+        <div class="placeholder" id="placeholder">
+          <p>Open an image to start</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Built with pure HTML CSS and JS</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
